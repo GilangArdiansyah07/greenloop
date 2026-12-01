@@ -1,0 +1,766 @@
+﻿<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenLoop — Mulai dari Sampah, Ciptakan Perubahan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#198754',
+        'sage-secondary': '#A3CFA5',
+        'eco-background': '#F7FAF6',
+        'pure-surface': '#FFFFFF',
+        'warm-accent': '#F4B860',
+        'deep-text': '#25352B',
+        'muted-text': '#718078',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#F4B860',
+        'on-warning': '#291800',
+        'info': '#0D6EFD',
+        'on-info': '#FFFFFF',
+        'primary-10': '#002110',
+        'primary-20': '#00391F',
+        'primary-30': '#00522F',
+        'primary-40': '#006D41',
+        'primary-50': '#1A8855',
+        'primary-90': '#93F7BA',
+        'primary-95': '#C1FFD4',
+        'primary-99': '#F5FFF4',
+        'secondary-20': '#10381A',
+        'secondary-90': '#C1EEC2',
+        'secondary-95': '#CFFCD0',
+        'tertiary-10': '#291800',
+        'tertiary-90': '#FFDDB2',
+        'tertiary-95': '#FFEEDC',
+        'neutral-30': '#3A4B40',
+        'neutral-40': '#516257',
+        'neutral-80': '#B8CBBD',
+        'neutral-90': '#D4E7D8',
+        'neutral-95': '#E2F6E6',
+        'light-primary': '#198754',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C1FFD4',
+        'light-on-primary-container': '#002110',
+        'light-secondary': '#A3CFA5',
+        'light-on-secondary': '#10381A',
+        'light-secondary-container': '#E2F6E6',
+        'light-on-secondary-container': '#10381A',
+        'light-accent': '#F4B860',
+        'light-on-accent': '#291800',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#25352B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25352B',
+        'light-surface-variant': '#E8F4E8',
+        'light-on-surface-variant': '#516257',
+        'light-outline': '#B8CBBD',
+        'light-outline-variant': '#D4E7D8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#77DA9F',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#00522F',
+        'dark-on-primary-container': '#C1FFD4',
+        'dark-secondary': '#8BB68D',
+        'dark-on-secondary': '#002109',
+        'dark-secondary-container': '#284F2F',
+        'dark-on-secondary-container': '#CFFCD0',
+        'dark-accent': '#F4B860',
+        'dark-on-accent': '#291800',
+        'dark-background': '#0F1F16',
+        'dark-on-background': '#E2F6E6',
+        'dark-surface': '#141E17',
+        'dark-on-surface': '#E2F6E6',
+        'dark-surface-variant': '#24342A',
+        'dark-on-surface-variant': '#B8CBBD',
+        'dark-outline': '#516257',
+        'dark-outline-variant': '#3A4B40',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <nav data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default" aria-label="Navigasi utama GreenLoop" class="flex items-center justify-between gap-md py-md">
+          <a href="#beranda" class="flex items-center gap-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">recycling</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+          </a>
+
+          <ul class="hidden lg:flex items-center gap-sm">
+            <li>
+              <a href="#beranda" aria-current="page" class="px-md py-sm rounded-md bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Beranda</span>
+              </a>
+            </li>
+            <li>
+              <a href="#tentang-kami" class="px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tentang Kami</span>
+              </a>
+            </li>
+            <li>
+              <a href="#edukasi-sampah" class="px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edukasi Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="#bank-sampah" class="px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bank Sampah</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="hidden sm:flex items-center gap-sm">
+            <a href="#masuk" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-md py-2.5 rounded-md bg-light-surface text-light-primary border border-light-outline hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+            </a>
+            <a href="#daftar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Daftar</span>
+            </a>
+          </div>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu-panel" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-deep-text hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu-panel" class="hidden lg:hidden pb-md border-t border-light-outline-variant">
+          <ul class="flex flex-col gap-xs pt-md">
+            <li>
+              <a href="#beranda" class="block px-md py-sm rounded-md bg-light-secondary-container text-light-on-secondary-container">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Beranda</span>
+              </a>
+            </li>
+            <li>
+              <a href="#tentang-kami" class="block px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tentang Kami</span>
+              </a>
+            </li>
+            <li>
+              <a href="#edukasi-sampah" class="block px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edukasi Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="#bank-sampah" class="block px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bank Sampah</span>
+              </a>
+            </li>
+          </ul>
+          <div class="flex items-center gap-sm pt-md mt-sm border-t border-light-outline-variant">
+            <a href="#masuk" class="flex-1 text-center px-md py-2.5 rounded-md border border-light-outline text-light-primary bg-light-surface">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+            </a>
+            <a href="#daftar" class="flex-1 text-center px-md py-2.5 rounded-md bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Daftar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="beranda" class="py-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-xl lg:gap-2xl">
+            <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+              <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">eco</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Platform Ekonomi Sirkular Indonesia</span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-text text-balance">
+                Mulai dari Sampah, Ciptakan Perubahan
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                GreenLoop membantu masyarakat memilah sampah rumah tangga dengan benar, melaporkan permasalahan sampah di lingkungan sekitar, dan menyetorkan material daur ulang ke bank sampah mitra untuk mendapatkan poin bermanfaat.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-md pt-xs">
+                <a href="#daftar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Mulai Sekarang</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="#cara-kerja" data-component-id="button-hero-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-light-surface text-deep-text border border-light-outline hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Pelajari Lebih Lanjut</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="bg-light-surface rounded-xl p-md border border-light-outline-variant shadow-[0_8px_24px_-4px_rgba(37,53,43,0.08)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEAasfuzuR3lH_OQxlui2zhskFyZNtLpcS-7_yEDZVYSOv7PHaMyS1Eh8ParlhvORn3__XAODb6yuExmYMuQJh3YJSWYKJK_uM2kFEzbLiqii54-QvgUSyHCn4WdtutofX0HQtbYP6F37e84Ayu7Veh-nDMrJThBHj2Q-O1deqXanmi8yjDxllkj8HZUk9RS86nsLjXcjmqrXDvV4eqNSmEYEkwKjSfrRRr49VHvoqtc8w9lBuzH_9NQ" alt="Ilustrasi masyarakat Indonesia memilah sampah dan mendaur ulang bersama di lingkungan hijau yang asri" class="w-full h-auto object-cover rounded-lg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. IMPACT STATISTICS -->
+      <section id="tentang-kami" aria-labelledby="impact-heading" class="py-xl bg-light-surface border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mb-xl">
+            <h2 id="impact-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-text mb-sm text-balance">
+              Dampak Nyata Bersama Masyarakat
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Setiap setoran dan laporan lingkungan yang masuk berkontribusi langsung dalam mengurangi timbunan sampah ke tempat pembuangan akhir.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <!-- Stat 1 -->
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total Sampah Dikelola</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+                </span>
+              </div>
+              <div>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text tabular-nums">124,8 Ton</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-30 mt-xs">Plastik, kertas, logam &amp; organik</p>
+              </div>
+            </article>
+
+            <!-- Stat 2 -->
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pengguna Terdaftar</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+                </span>
+              </div>
+              <div>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text tabular-nums">18.450+</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Warga aktif memilah di 12 kota</p>
+              </div>
+            </article>
+
+            <!-- Stat 3 -->
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Bank Sampah Mitra</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-tertiary-95 text-tertiary-10">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+                </span>
+              </div>
+              <div>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text tabular-nums">142 Mitra</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Terhubung secara digital</p>
+              </div>
+            </article>
+
+            <!-- Stat 4 -->
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Laporan Terselesaikan</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+                </span>
+              </div>
+              <div>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text tabular-nums">2.310</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-30 mt-xs">Titik sampah liar telah dibersihkan</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MAIN FEATURES -->
+      <section id="edukasi-sampah" aria-labelledby="features-heading" class="py-2xl">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="text-center max-w-2xl mx-auto mb-2xl">
+            <h2 id="features-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text mb-sm text-balance">
+              Fitur Utama untuk Lingkungan Lebih Bersih
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Semua alat yang Anda butuhkan untuk mulai mengelola sampah secara bertanggung jawab dan bernilai ekonomi.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <!-- Feature 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Edukasi Pemilahan Sampah</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Panduan visual praktis untuk memisahkan sampah organik, plastik, kertas, kaca, dan limbah B3 rumah tangga.
+                </p>
+              </div>
+              <a href="#cara-kerja" class="inline-flex items-center gap-xs text-primary-30 hover:underline">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Panduan</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </article>
+
+            <!-- Feature 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Temukan Bank Sampah</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Cari lokasi bank sampah terdekat lengkap dengan jam operasional dan daftar jenis sampah yang diterima.
+                </p>
+              </div>
+              <a href="#bank-sampah" class="inline-flex items-center gap-xs text-primary-30 hover:underline">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Lokasi</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </article>
+
+            <!-- Feature 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-tertiary-95 text-tertiary-10">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">campaign</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Laporkan Permasalahan Sampah</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Kirim laporan penumpukan sampah liar beserta foto dan lokasi agar segera ditindaklanjuti petugas terkait.
+                </p>
+              </div>
+              <a href="#daftar" class="inline-flex items-center gap-xs text-primary-30 hover:underline">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Buat Laporan</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </article>
+
+            <!-- Feature 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-tertiary-90 text-tertiary-10">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">stars</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Dapatkan Poin dari Setoran</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Kumpulkan Poin Sirkular dari setiap kilogram sampah terpilah yang disetorkan dan tukarkan dengan saldo atau kebutuhan harian.
+                </p>
+              </div>
+              <a href="#daftar" class="inline-flex items-center gap-xs text-primary-30 hover:underline">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Hadiah</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HOW IT WORKS -->
+      <section id="cara-kerja" aria-labelledby="how-heading" class="py-2xl bg-light-surface border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="text-center max-w-2xl mx-auto mb-2xl">
+            <h2 id="how-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text mb-sm text-balance">
+              Cara Kerja GreenLoop
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Empat langkah sederhana mengubah sampah terpilah dari rumah menjadi manfaat nyata bagi lingkungan dan keluarga.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <!-- Step 1 -->
+            <div class="bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">Langkah 1</span>
+                <span class="material-symbols-outlined text-headline-md text-primary-30" aria-hidden="true">category</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Pelajari jenis sampah.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Pisahkan plastik bersih, kardus kering, kaleng, dan minyak jelantah sesuai kategori daur ulang.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">Langkah 2</span>
+                <span class="material-symbols-outlined text-headline-md text-primary-30" aria-hidden="true">map</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Temukan bank sampah terdekat.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Pilih mitra bank sampah di sekitar tempat tinggal Anda dan cek jadwal buka yang tersedia.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">Langkah 3</span>
+                <span class="material-symbols-outlined text-headline-md text-primary-30" aria-hidden="true">local_shipping</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Setorkan sampah.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Antar langsung ke bank sampah pilihan atau jadwalkan penjemputan dari rumah Anda.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-light-background rounded-lg p-lg border border-light-outline-variant flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-tertiary-90 text-tertiary-10">Langkah 4</span>
+                <span class="material-symbols-outlined text-headline-md text-tertiary-10" aria-hidden="true">verified</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Dapatkan poin setelah diverifikasi.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Petugas menimbang sampah Anda dan Poin Sirkular langsung masuk ke akun GreenLoop Anda.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. BANK SAMPAH PREVIEW -->
+      <section id="bank-sampah" aria-labelledby="banks-heading" class="py-2xl">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+            <div class="max-w-2xl">
+              <h2 id="banks-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text mb-sm text-balance">
+                Mitra Bank Sampah Terdekat
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Jaringan bank sampah terpercaya yang siap menerima setoran terpilah Anda setiap minggu.
+              </p>
+            </div>
+            <a href="#daftar" class="inline-flex items-center gap-xs px-md py-2.5 rounded-md bg-light-surface border border-light-outline text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Semua Mitra</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Partner 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Bank Sampah Melati Bersih</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-xs mt-xs">
+                      <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">location_on</span>
+                      Kec. Coblong, Kota Bandung
+                    </p>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">Buka</span>
+                </header>
+
+                <div class="flex items-center gap-xs text-deep-text">
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Senin–Sabtu • 08.00–16.00 WIB</span>
+                </div>
+
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block mb-xs">Jenis Sampah Diterima:</span>
+                  <div class="flex flex-wrap gap-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Plastik PET</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kardus</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kaleng</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jarak ~1,2 km</span>
+                <a href="#daftar" class="inline-flex items-center gap-xs text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Setor ke Sini</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Partner 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Bank Sampah Hijau Lestari</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-xs mt-xs">
+                      <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">location_on</span>
+                      Kec. Tebet, Jakarta Selatan
+                    </p>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container">Buka</span>
+                </header>
+
+                <div class="flex items-center gap-xs text-deep-text">
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Selasa–Minggu • 09.00–17.00 WIB</span>
+                </div>
+
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block mb-xs">Jenis Sampah Diterima:</span>
+                  <div class="flex flex-wrap gap-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Minyak Jelantah</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Botol Kaca</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kertas</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jarak ~2,4 km</span>
+                <a href="#daftar" class="inline-flex items-center gap-xs text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Setor ke Sini</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Partner 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface rounded-lg p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Sentra Sirkular Mandiri</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-xs mt-xs">
+                      <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">location_on</span>
+                      Kec. Gondokusuman, Yogyakarta
+                    </p>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-tertiary-90 text-tertiary-10">Tutup 16.00</span>
+                </header>
+
+                <div class="flex items-center gap-xs text-deep-text">
+                  <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Senin–Jumat • 08.00–16.00 WIB</span>
+                </div>
+
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block mb-xs">Jenis Sampah Diterima:</span>
+                  <div class="flex flex-wrap gap-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Organik Kompos</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Elektronik Kecil</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Plastik HDPE</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jarak ~3,1 km</span>
+                <a href="#daftar" class="inline-flex items-center gap-xs text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Setor ke Sini</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CALL TO ACTION -->
+      <section id="daftar" aria-labelledby="cta-heading" class="py-2xl">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="bg-light-primary text-light-on-primary rounded-xl p-xl md:p-2xl shadow-[0_8px_24px_-4px_rgba(37,53,43,0.12)] flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+            <div class="max-w-2xl flex flex-col gap-sm">
+              <h2 id="cta-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary text-balance">
+                Saatnya Jadi Bagian dari Perubahan
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary text-pretty">
+                Daftarkan akun gratis Anda hari ini, mulai pilah sampah dari rumah, dan nikmati manfaat ekonomi sirkular bersama ribuan warga lainnya.
+              </p>
+            </div>
+            <a href="#beranda" data-component-id="button-cta-accent" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-3.5 rounded-md bg-light-accent text-light-on-accent shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-surface transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Gabung GreenLoop</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-2xl">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-light-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <a href="#beranda" class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty">
+              Platform pengelolaan sampah cerdas dan ekonomi sirkular untuk lingkungan Indonesia yang lebih bersih dan berkelanjutan.
+            </p>
+            <div class="flex items-center gap-sm pt-xs">
+              <a href="#instagram" aria-label="Instagram GreenLoop" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-deep-text hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+              </a>
+              <a href="#youtube" aria-label="YouTube GreenLoop" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-deep-text hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
+              </a>
+              <a href="#linkedin" aria-label="LinkedIn GreenLoop" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-deep-text hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text mb-xs">Navigasi</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#beranda" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Beranda</span></a></li>
+              <li><a href="#tentang-kami" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Tentang Kami</span></a></li>
+              <li><a href="#edukasi-sampah" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Edukasi Sampah</span></a></li>
+              <li><a href="#bank-sampah" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Bank Sampah</span></a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-sm">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text mb-xs">Informasi</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#cara-kerja" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Cara Kerja</span></a></li>
+              <li><a href="#kebijakan-privasi" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Kebijakan Privasi</span></a></li>
+              <li><a href="#syarat-ketentuan" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span data-design-text-token="body-md">Syarat &amp; Ketentuan</span></a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text mb-xs">Hubungi Kami</h3>
+            <ul class="flex flex-col gap-xs text-light-on-surface-variant">
+              <li class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">halo@greenloop.id</span>
+              </li>
+              <li class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">call</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">+62 22 4208 1920</span>
+              </li>
+              <li class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Jl. Taman Sari No. 45, Bandung</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-lg flex flex-col sm:flex-row items-center justify-between gap-sm text-light-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 GreenLoop Indonesia. Seluruh hak cipta dilindungi.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">Dibangun untuk ekosistem ekonomi sirkular Indonesia.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var panel = document.getElementById('mobile-menu-panel');
+      if (toggle && panel) {
+        toggle.addEventListener('click', function () {
+          var isHidden = panel.classList.contains('hidden');
+          if (isHidden) {
+            panel.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            panel.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="/js/app.js" defer></script>
+</body></html>

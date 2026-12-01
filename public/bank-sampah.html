@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Sampah — GreenLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'forest-green': '#198754',
+            'sage-secondary': '#A3CFA5',
+            'eco-background': '#F7FAF6',
+            'pure-surface': '#FFFFFF',
+            'warm-accent': '#F4B860',
+            'deep-text': '#25352B',
+            'muted-text': '#718078',
+            'success': '#198754',
+            'on-success': '#FFFFFF',
+            'warning': '#F4B860',
+            'on-warning': '#291800',
+            'info': '#0D6EFD',
+            'on-info': '#FFFFFF',
+            'primary-10': '#002110',
+            'primary-20': '#00391F',
+            'primary-30': '#00522F',
+            'primary-40': '#006D41',
+            'primary-50': '#1A8855',
+            'primary-90': '#93F7BA',
+            'primary-95': '#C1FFD4',
+            'primary-99': '#F5FFF4',
+            'secondary-20': '#10381A',
+            'secondary-90': '#C1EEC2',
+            'secondary-95': '#CFFCD0',
+            'tertiary-10': '#291800',
+            'tertiary-90': '#FFDDB2',
+            'tertiary-95': '#FFEEDC',
+            'neutral-30': '#3A4B40',
+            'neutral-40': '#516257',
+            'neutral-80': '#B8CBBD',
+            'neutral-90': '#D4E7D8',
+            'neutral-95': '#E2F6E6',
+            'light-primary': '#198754',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#C1FFD4',
+            'light-on-primary-container': '#002110',
+            'light-secondary': '#A3CFA5',
+            'light-on-secondary': '#10381A',
+            'light-secondary-container': '#E2F6E6',
+            'light-on-secondary-container': '#10381A',
+            'light-accent': '#F4B860',
+            'light-on-accent': '#291800',
+            'light-background': '#F7FAF6',
+            'light-on-background': '#25352B',
+            'light-surface': '#FFFFFF',
+            'light-on-surface': '#25352B',
+            'light-surface-variant': '#E8F4E8',
+            'light-on-surface-variant': '#516257',
+            'light-outline': '#B8CBBD',
+            'light-outline-variant': '#D4E7D8',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#410002',
+            'dark-primary': '#77DA9F',
+            'dark-on-primary': '#00391F',
+            'dark-primary-container': '#00522F',
+            'dark-on-primary-container': '#C1FFD4',
+            'dark-secondary': '#8BB68D',
+            'dark-on-secondary': '#002109',
+            'dark-secondary-container': '#284F2F',
+            'dark-on-secondary-container': '#CFFCD0',
+            'dark-accent': '#F4B860',
+            'dark-on-accent': '#291800',
+            'dark-background': '#0F1F16',
+            'dark-on-background': '#E2F6E6',
+            'dark-surface': '#141E17',
+            'dark-on-surface': '#E2F6E6',
+            'dark-surface-variant': '#24342A',
+            'dark-on-surface-variant': '#B8CBBD',
+            'dark-outline': '#516257',
+            'dark-outline-variant': '#3A4B40',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            'section': '64px',
+          },
+          fontFamily: {
+            'display': ['"Poppins"', 'sans-serif'],
+            'headline': ['"Poppins"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '180ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(37, 53, 43, 0.4);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <nav data-component-id="navigation-default" data-component-type="navigation" data-component-variant="default"
+          aria-label="Navigasi utama GreenLoop" class="flex items-center justify-between gap-md py-md">
+          <a href="../landing-page/GreenLoopLanding.html"
+            class="flex items-center gap-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span
+              class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">recycling</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+          </a>
+
+          <ul class="hidden lg:flex items-center gap-sm">
+            <li>
+              <a href="../landing-page/GreenLoopLanding.html"
+                class="px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Beranda</span>
+              </a>
+            </li>
+            <li>
+              <a href="../education/GreenLoopEducation.html"
+                class="px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edukasi Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="#direktori" aria-current="page"
+                class="px-md py-sm rounded-md bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bank Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../landing-page/GreenLoopLanding.html#tentang-kami"
+                class="px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tentang Kami</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="hidden sm:flex items-center gap-sm">
+            <a href="../login/GreenLoopLogin.html" data-component-id="button-secondary" data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center px-md py-2.5 rounded-md bg-light-surface text-light-primary border border-light-outline hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+            </a>
+            <a href="../register/GreenLoopRegister.html" data-component-id="button-primary" data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center px-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Daftar</span>
+            </a>
+          </div>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+            aria-controls="mobile-menu-panel"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-deep-text hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu-panel" class="hidden lg:hidden pb-md border-t border-light-outline-variant">
+          <ul class="flex flex-col gap-xs pt-md">
+            <li>
+              <a href="../landing-page/GreenLoopLanding.html"
+                class="block px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Beranda</span>
+              </a>
+            </li>
+            <li>
+              <a href="../education/GreenLoopEducation.html"
+                class="block px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edukasi Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="#direktori"
+                class="block px-md py-sm rounded-md bg-light-secondary-container text-light-on-secondary-container">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bank Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../landing-page/GreenLoopLanding.html#tentang-kami"
+                class="block px-md py-sm rounded-md text-deep-text hover:bg-light-surface-variant">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tentang Kami</span>
+              </a>
+            </li>
+          </ul>
+          <div class="flex items-center gap-sm pt-md mt-sm border-t border-light-outline-variant">
+            <a href="../login/GreenLoopLogin.html"
+              class="flex-1 text-center px-md py-2.5 rounded-md border border-light-outline text-light-primary bg-light-surface">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+            </a>
+            <a href="../register/GreenLoopRegister.html"
+              class="flex-1 text-center px-md py-2.5 rounded-md bg-light-primary text-light-on-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Daftar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="direktori" class="flex-1">
+
+      <!-- 2. PAGE HEADER -->
+      <section class="pt-xl pb-lg">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl flex flex-col gap-sm">
+            <h1 data-design-text-token="display-lg"
+              class="font-display text-display-lg-mobile md:text-display-lg text-deep-text text-balance">
+              Temukan Bank Sampah Terdekat
+            </h1>
+            <p data-design-text-token="body-lg"
+              class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Temukan mitra bank sampah di sekitar Anda dan mulai setorkan sampah yang masih memiliki nilai guna.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SEARCH AND FILTER -->
+      <section aria-label="Pencarian dan filter bank sampah" class="pb-xl">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div
+            class="bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+            <form id="bank-search-form" role="search" class="grid grid-cols-1 md:grid-cols-12 gap-sm items-center">
+              <div class="md:col-span-6 relative flex items-center">
+                <span
+                  class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none"
+                  aria-hidden="true">search</span>
+                <input id="bank-search-input" type="search" aria-label="Cari nama atau lokasi bank sampah"
+                  placeholder="Cari nama atau lokasi bank sampah..."
+                  class="w-full rounded-md border border-light-outline bg-light-background pl-10 pr-md py-2.5 text-body-md text-deep-text placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="region-filter" class="sr-only">Pilih wilayah</label>
+                <select id="region-filter" aria-label="Pilih wilayah"
+                  class="w-full rounded-md border border-light-outline bg-light-background px-md py-2.5 text-body-md text-deep-text focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+                  <option value="semua">Pilih wilayah</option>
+                  <option value="bandung">Kota Bandung</option>
+                  <option value="jakarta">Jakarta Selatan</option>
+                  <option value="yogyakarta">Yogyakarta</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <button type="submit"
+                  class="w-full inline-flex items-center justify-center gap-xs px-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari Bank Sampah</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter jenis sampah">
+              <button type="button" data-waste="semua"
+                class="waste-chip px-md py-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Semua Jenis</span>
+              </button>
+              <button type="button" data-waste="plastik"
+                class="waste-chip px-md py-sm rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-secondary-90 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Plastik</span>
+              </button>
+              <button type="button" data-waste="kertas"
+                class="waste-chip px-md py-sm rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-secondary-90 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Kertas</span>
+              </button>
+              <button type="button" data-waste="logam"
+                class="waste-chip px-md py-sm rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-secondary-90 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Logam</span>
+              </button>
+              <button type="button" data-waste="kaca"
+                class="waste-chip px-md py-sm rounded-full bg-light-surface-variant text-light-on-surface-variant hover:bg-secondary-90 transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Kaca</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MAIN CONTENT: TWO-COLUMN MAP & PARTNER LIST -->
+      <section aria-label="Peta dan daftar mitra bank sampah" class="pb-2xl">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+            <!-- LEFT SIDE: Interactive Map Placeholder -->
+            <div class="lg:col-span-6 lg:sticky lg:top-24">
+              <div
+                class="bg-light-surface rounded-xl border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] overflow-hidden">
+                <div class="relative w-full min-h-[480px] bg-light-surface-variant overflow-hidden">
+                  <!-- Stylized Vector Map Grid -->
+                  <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 480" preserveAspectRatio="none"
+                    aria-hidden="true">
+                    <rect width="600" height="480" class="fill-light-surface-variant"></rect>
+                    <path d="M0 90 H600 M0 200 H600 M0 320 H600 M0 410 H600" class="stroke-light-outline-variant"
+                      stroke-width="8"></path>
+                    <path d="M110 0 V480 M260 0 V480 M410 0 V480 M520 0 V480" class="stroke-light-outline-variant"
+                      stroke-width="8"></path>
+                    <path d="M60 40 L260 200 L450 180 L570 340" class="stroke-light-outline" stroke-width="4"
+                      fill="none" stroke-dasharray="6 4"></path>
+                    <rect x="130" y="105" width="110" height="80" rx="12" class="fill-secondary-95"></rect>
+                    <rect x="280" y="215" width="115" height="90" rx="12" class="fill-secondary-95"></rect>
+                    <circle cx="300" cy="240" r="22" class="fill-light-primary-container opacity-70"></circle>
+                  </svg>
+
+                  <!-- Zoom Controls -->
+                  <div
+                    class="absolute top-4 right-4 z-10 flex flex-col bg-light-surface rounded-md border border-light-outline-variant shadow-sm divide-y divide-light-outline-variant">
+                    <button id="zoom-in-btn" type="button" aria-label="Perbesar peta"
+                      class="w-9 h-9 inline-flex items-center justify-center text-deep-text hover:bg-light-surface-variant">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                    </button>
+                    <button id="zoom-out-btn" type="button" aria-label="Perkecil peta"
+                      class="w-9 h-9 inline-flex items-center justify-center text-deep-text hover:bg-light-surface-variant">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">remove</span>
+                    </button>
+                    <button id="zoom-reset-btn" type="button" aria-label="Pusatkan lokasi"
+                      class="w-9 h-9 inline-flex items-center justify-center text-light-primary hover:bg-light-surface-variant">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+                    </button>
+                  </div>
+
+                  <!-- User Location Pin -->
+                  <div
+                    class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+                    <span class="w-4 h-4 rounded-full bg-info border-2 border-pure-surface shadow-sm"></span>
+                    <span data-design-text-token="label-md"
+                      class="mt-xs px-sm py-0.5 rounded-full bg-light-surface text-deep-text border border-light-outline-variant shadow-sm font-label text-label-md">Lokasi
+                      Anda</span>
+                  </div>
+
+                  <!-- Map Markers -->
+                  <button type="button" data-marker-id="melati"
+                    class="map-marker absolute left-[22%] top-[24%] z-10 flex flex-col items-center focus-visible:outline-none">
+                    <span
+                      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-md border-2 border-pure-surface">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+                    </span>
+                    <span data-design-text-token="label-md"
+                      class="mt-xs px-sm py-0.5 rounded-md bg-light-surface text-deep-text border border-light-outline-variant shadow-sm font-label text-label-md">Melati
+                      Bersih</span>
+                  </button>
+
+                  <button type="button" data-marker-id="hijau"
+                    class="map-marker absolute left-[64%] top-[30%] z-10 flex flex-col items-center focus-visible:outline-none">
+                    <span
+                      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-md border-2 border-pure-surface">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+                    </span>
+                    <span data-design-text-token="label-md"
+                      class="mt-xs px-sm py-0.5 rounded-md bg-light-surface text-deep-text border border-light-outline-variant shadow-sm font-label text-label-md">Hijau
+                      Lestari</span>
+                  </button>
+
+                  <button type="button" data-marker-id="mandiri"
+                    class="map-marker absolute left-[60%] top-[68%] z-10 flex flex-col items-center focus-visible:outline-none">
+                    <span
+                      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-accent text-light-on-accent shadow-md border-2 border-pure-surface">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+                    </span>
+                    <span data-design-text-token="label-md"
+                      class="mt-xs px-sm py-0.5 rounded-md bg-light-surface text-deep-text border border-light-outline-variant shadow-sm font-label text-label-md">Sirkular
+                      Mandiri</span>
+                  </button>
+
+                  <button type="button" data-marker-id="cikapundung"
+                    class="map-marker absolute left-[24%] top-[68%] z-10 flex flex-col items-center focus-visible:outline-none">
+                    <span
+                      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-md border-2 border-pure-surface">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+                    </span>
+                    <span data-design-text-token="label-md"
+                      class="mt-xs px-sm py-0.5 rounded-md bg-light-surface text-deep-text border border-light-outline-variant shadow-sm font-label text-label-md">Cikapundung
+                      Asri</span>
+                  </button>
+
+                  <!-- Map Legend -->
+                  <div
+                    class="absolute bottom-4 left-4 right-4 z-10 bg-light-surface rounded-md px-md py-sm border border-light-outline-variant shadow-sm flex flex-wrap items-center justify-between gap-sm">
+                    <div class="flex flex-wrap items-center gap-md">
+                      <span class="inline-flex items-center gap-xs">
+                        <span class="w-3 h-3 rounded-full bg-light-primary"></span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-text">Buka</span>
+                      </span>
+                      <span class="inline-flex items-center gap-xs">
+                        <span class="w-3 h-3 rounded-full bg-light-accent"></span>
+                        <span data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-deep-text">Tutup</span>
+                      </span>
+                      <span class="inline-flex items-center gap-xs">
+                        <span class="w-3 h-3 rounded-full bg-info"></span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-text">Lokasi
+                          Anda</span>
+                      </span>
+                    </div>
+                    <span id="zoom-status" data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant">Peta ilustrasi (data contoh)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT SIDE: Bank Sampah Partner Cards -->
+            <div class="lg:col-span-6 flex flex-col gap-md">
+              <!-- Partner 1 -->
+              <article data-partner-id="melati" data-region="bandung" data-waste="plastik kertas logam"
+                data-keywords="bank sampah melati bersih coblong bandung" data-component-id="card-action"
+                data-component-type="card" data-component-variant="action"
+                class="partner-card bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Bank Sampah
+                      Melati Bersih</h2>
+                    <p data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant mt-xs">
+                      Jl. Ir. H. Juanda No. 112, Kec. Coblong, Kota Bandung (Contoh Mitra)
+                    </p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success"
+                    role="status"
+                    class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Buka</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-lg text-deep-text">
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary"
+                      aria-hidden="true">near_me</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">1,2 km dari lokasi Anda</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant"
+                      aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Senin–Sabtu • 08.00–16.00
+                      WIB</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Plastik</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kertas</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Logam</span>
+                </div>
+
+                <footer
+                  class="pt-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-sm">
+                  <button type="button" data-locate="melati"
+                    class="locate-btn inline-flex items-center justify-center gap-xs px-md py-2 rounded-md border border-light-outline text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg text-light-primary"
+                      aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Lokasi</span>
+                  </button>
+                  <button type="button" data-detail-title="Bank Sampah Melati Bersih"
+                    data-detail-desc="Menerima setoran plastik PET/HDPE bersih, kardus kering, dan kaleng aluminium. Tersedia penimbangan digital dan pencatatan poin otomatis."
+                    class="detail-btn inline-flex items-center justify-center px-md py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-primary-40 transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Partner 2 -->
+              <article data-partner-id="hijau" data-region="jakarta" data-waste="plastik kertas kaca"
+                data-keywords="bank sampah hijau lestari tebet jakarta selatan" data-component-id="card-action"
+                data-component-type="card" data-component-variant="action"
+                class="partner-card bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Bank Sampah
+                      Hijau Lestari</h2>
+                    <p data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant mt-xs">
+                      Jl. Tebet Barat Dalam No. 28, Jakarta Selatan (Contoh Mitra)
+                    </p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success"
+                    role="status"
+                    class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Buka</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-lg text-deep-text">
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary"
+                      aria-hidden="true">near_me</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">2,4 km dari lokasi Anda</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant"
+                      aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Selasa–Minggu • 09.00–17.00
+                      WIB</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Plastik</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kaca</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kertas</span>
+                </div>
+
+                <footer
+                  class="pt-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-sm">
+                  <button type="button" data-locate="hijau"
+                    class="locate-btn inline-flex items-center justify-center gap-xs px-md py-2 rounded-md border border-light-outline text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg text-light-primary"
+                      aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Lokasi</span>
+                  </button>
+                  <button type="button" data-detail-title="Bank Sampah Hijau Lestari"
+                    data-detail-desc="Melayani penyetoran botol kaca, kertas perkantoran, dan plastik kemasan. Mendukung layanan antar-jemput terjadwal untuk area Jakarta Selatan."
+                    class="detail-btn inline-flex items-center justify-center px-md py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-primary-40 transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Partner 3 -->
+              <article data-partner-id="mandiri" data-region="yogyakarta" data-waste="kertas logam kaca"
+                data-keywords="sentra sirkular mandiri gondokusuman yogyakarta" data-component-id="card-action"
+                data-component-type="card" data-component-variant="action"
+                class="partner-card bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Sentra
+                      Sirkular Mandiri</h2>
+                    <p data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant mt-xs">
+                      Jl. Suroto No. 19, Gondokusuman, Yogyakarta (Contoh Mitra)
+                    </p>
+                  </div>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning"
+                    role="status"
+                    class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full bg-tertiary-90 text-tertiary-10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-accent" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Tutup</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-lg text-deep-text">
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary"
+                      aria-hidden="true">near_me</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">3,1 km dari lokasi Anda</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant"
+                      aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Senin–Jumat • 08.00–16.00
+                      WIB</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kertas</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Logam</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Kaca</span>
+                </div>
+
+                <footer
+                  class="pt-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-sm">
+                  <button type="button" data-locate="mandiri"
+                    class="locate-btn inline-flex items-center justify-center gap-xs px-md py-2 rounded-md border border-light-outline text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg text-light-primary"
+                      aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Lokasi</span>
+                  </button>
+                  <button type="button" data-detail-title="Sentra Sirkular Mandiri"
+                    data-detail-desc="Fokus pada pengelolaan kertas, logam besi/aluminium, dan botol kaca. Buka kembali besok pagi pukul 08.00 WIB."
+                    class="detail-btn inline-flex items-center justify-center px-md py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-primary-40 transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Partner 4 -->
+              <article data-partner-id="cikapundung" data-region="bandung" data-waste="plastik logam"
+                data-keywords="bank sampah cikapundung asri bandung" data-component-id="card-action"
+                data-component-type="card" data-component-variant="action"
+                class="partner-card bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+                <header class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Bank Sampah
+                      Cikapundung Asri</h2>
+                    <p data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant mt-xs">
+                      Jl. Siliwangi No. 74, Kec. Coblong, Kota Bandung (Contoh Mitra)
+                    </p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success"
+                    role="status"
+                    class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Buka</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-lg text-deep-text">
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary"
+                      aria-hidden="true">near_me</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">3,8 km dari lokasi Anda</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant"
+                      aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Senin–Sabtu • 08.30–15.30
+                      WIB</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Plastik</span>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">Logam</span>
+                </div>
+
+                <footer
+                  class="pt-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-sm">
+                  <button type="button" data-locate="cikapundung"
+                    class="locate-btn inline-flex items-center justify-center gap-xs px-md py-2 rounded-md border border-light-outline text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg text-light-primary"
+                      aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Lokasi</span>
+                  </button>
+                  <button type="button" data-detail-title="Bank Sampah Cikapundung Asri"
+                    data-detail-desc="Mitra komunitas yang menerima plastik botol, gelas plastik bersih, dan berbagai jenis logam ringan."
+                    class="detail-btn inline-flex items-center justify-center px-md py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-primary-40 transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INFORMATION SECTION -->
+      <section aria-labelledby="info-heading" class="py-2xl bg-light-surface border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="max-w-2xl mb-xl">
+            <h2 id="info-heading" data-design-text-token="headline-lg"
+              class="font-headline text-headline-lg text-deep-text mb-sm text-balance">
+              Sebelum Menyetorkan Sampah
+            </h2>
+            <p data-design-text-token="body-lg"
+              class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Pastikan langkah persiapan ini terpenuhi agar proses penimbangan di bank sampah berjalan cepat dan poin
+              Anda langsung terverifikasi.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <div class="bg-light-background rounded-xl p-lg border border-light-outline-variant flex flex-col gap-md">
+              <span
+                class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">category</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Pilah Berdasarkan
+                Jenisnya</h3>
+              <p data-design-text-token="body-md"
+                class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Pisahkan plastik, kertas, logam, dan kaca ke dalam kantong terpisah agar petugas mudah menimbang tiap
+                kategori.
+              </p>
+            </div>
+
+            <div class="bg-light-background rounded-xl p-lg border border-light-outline-variant flex flex-col gap-md">
+              <span
+                class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Bersihkan &amp;
+                Keringkan</h3>
+              <p data-design-text-token="body-md"
+                class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Bilas kemasan bekas makanan atau minuman hingga bersih dan kering sebelum dibawa ke lokasi bank sampah.
+              </p>
+            </div>
+
+            <div class="bg-light-background rounded-xl p-lg border border-light-outline-variant flex flex-col gap-md">
+              <span
+                class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-tertiary-95 text-tertiary-10">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fact_check</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Cek Jenis yang
+                Diterima</h3>
+              <p data-design-text-token="body-md"
+                class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Periksa jam buka serta daftar kategori material yang diterima oleh masing-masing mitra sebelum
+                berangkat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-2xl">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-light-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <a href="../landing-page/GreenLoopLanding.html" class="flex items-center gap-sm">
+              <span
+                class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+              </span>
+              <span data-design-text-token="title-lg"
+                class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+            </a>
+            <p data-design-text-token="body-md"
+              class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty">
+              Platform pengelolaan sampah cerdas dan ekonomi sirkular untuk lingkungan Indonesia yang lebih bersih dan
+              berkelanjutan.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-sm">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text mb-xs">Navigasi</h3>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="../landing-page/GreenLoopLanding.html"
+                  class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span
+                    data-design-text-token="body-md">Beranda</span></a></li>
+              <li><a href="../education/GreenLoopEducation.html"
+                  class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span
+                    data-design-text-token="body-md">Edukasi Sampah</span></a></li>
+              <li><a href="#direktori" class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span
+                    data-design-text-token="body-md">Bank Sampah</span></a></li>
+              <li><a href="../landing-page/GreenLoopLanding.html#tentang-kami"
+                  class="text-body-md text-light-on-surface-variant hover:text-light-primary"><span
+                    data-design-text-token="body-md">Tentang Kami</span></a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-sm">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text mb-xs">Hubungi Kami
+            </h3>
+            <ul class="flex flex-col gap-xs text-light-on-surface-variant">
+              <li class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">halo@greenloop.id</span>
+              </li>
+              <li class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">call</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">+62 22 4208 1920</span>
+              </li>
+              <li class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-primary"
+                  aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Jl. Taman Sari No. 45,
+                  Bandung</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-lg flex flex-col sm:flex-row items-center justify-between gap-sm text-light-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 GreenLoop Indonesia. Seluruh hak
+            cipta dilindungi.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">Dibangun untuk ekosistem ekonomi sirkular
+            Indonesia.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Partner Detail Modal -->
+  <dialog id="partner-detail-modal" data-component-id="modal-standard" data-component-type="modal"
+    data-component-variant="standard" aria-labelledby="modal-partner-title"
+    class="w-full max-w-md rounded-xl bg-light-surface p-lg border border-light-outline-variant shadow-[0_20px_40px_-8px_rgba(37,53,43,0.16)]">
+    <header class="flex items-start justify-between gap-md mb-md">
+      <h2 id="modal-partner-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">
+        Detail Bank Sampah</h2>
+      <button type="button" aria-label="Tutup dialog" onclick="this.closest('dialog').close()"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-variant hover:text-deep-text">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <p id="modal-partner-desc" data-design-text-token="body-md"
+      class="font-body text-body-md text-light-on-surface-variant mb-lg"></p>
+    <footer class="flex items-center justify-end gap-sm pt-md border-t border-light-outline-variant">
+      <button type="button" onclick="this.closest('dialog').close()"
+        class="px-md py-2 rounded-md bg-light-primary text-light-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Tutup</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var panel = document.getElementById('mobile-menu-panel');
+      if (toggle && panel) {
+        toggle.addEventListener('click', function () {
+          var isHidden = panel.classList.contains('hidden');
+          if (isHidden) {
+            panel.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            panel.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var searchInput = document.getElementById('bank-search-input');
+      var regionSelect = document.getElementById('region-filter');
+      var searchForm = document.getElementById('bank-search-form');
+      var chips = document.querySelectorAll('.waste-chip');
+      var cards = document.querySelectorAll('.partner-card');
+      var activeWaste = 'semua';
+
+      function filterPartners() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var region = regionSelect ? regionSelect.value : 'semua';
+        cards.forEach(function (card) {
+          var keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          var cardRegion = card.getAttribute('data-region') || '';
+          var cardWaste = (card.getAttribute('data-waste') || '').toLowerCase();
+          var matchQ = !q || keywords.indexOf(q) !== -1;
+          var matchR = region === 'semua' || cardRegion === region;
+          var matchW = activeWaste === 'semua' || cardWaste.indexOf(activeWaste) !== -1;
+          if (matchQ && matchR && matchW) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeWaste = chip.getAttribute('data-waste') || 'semua';
+          chips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-variant', 'text-light-on-surface-variant');
+          });
+          chip.classList.remove('bg-light-surface-variant', 'text-light-on-surface-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          filterPartners();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', filterPartners);
+      if (regionSelect) regionSelect.addEventListener('change', filterPartners);
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          filterPartners();
+        });
+      }
+
+      var markers = document.querySelectorAll('.map-marker');
+      var locateBtns = document.querySelectorAll('.locate-btn');
+      locateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-locate');
+          markers.forEach(function (m) {
+            if (m.getAttribute('data-marker-id') === id) {
+              m.classList.add('scale-110');
+            } else {
+              m.classList.remove('scale-110');
+            }
+          });
+        });
+      });
+
+      var modal = document.getElementById('partner-detail-modal');
+      var modalTitle = document.getElementById('modal-partner-title');
+      var modalDesc = document.getElementById('modal-partner-desc');
+      document.querySelectorAll('.detail-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (modal && modalTitle && modalDesc) {
+            modalTitle.textContent = btn.getAttribute('data-detail-title') || 'Detail Bank Sampah';
+            modalDesc.textContent = btn.getAttribute('data-detail-desc') || '';
+            modal.showModal();
+          }
+        });
+      });
+
+      var zoomStatus = document.getElementById('zoom-status');
+      var zoomLevel = 100;
+      var zin = document.getElementById('zoom-in-btn');
+      var zout = document.getElementById('zoom-out-btn');
+      var zres = document.getElementById('zoom-reset-btn');
+      if (zin) zin.addEventListener('click', function () {
+        zoomLevel = Math.min(150, zoomLevel + 10);
+        if (zoomStatus) zoomStatus.textContent = 'Zoom: ' + zoomLevel + '%';
+      });
+      if (zout) zout.addEventListener('click', function () {
+        zoomLevel = Math.max(80, zoomLevel - 10);
+        if (zoomStatus) zoomStatus.textContent = 'Zoom: ' + zoomLevel + '%';
+      });
+      if (zres) zres.addEventListener('click', function () {
+        zoomLevel = 100;
+        if (zoomStatus) zoomStatus.textContent = 'Peta ilustrasi (data contoh)';
+      });
+    })();
+  </script>
+
+
+  <script src="/js/app.js" defer></script>
+</body>
+
+</html>

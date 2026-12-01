@@ -1,0 +1,734 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Setoran Sampah — GreenLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#198754',
+        'sage-secondary': '#A3CFA5',
+        'eco-background': '#F7FAF6',
+        'pure-surface': '#FFFFFF',
+        'warm-accent': '#F4B860',
+        'deep-text': '#25352B',
+        'muted-text': '#718078',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#F4B860',
+        'on-warning': '#291800',
+        'info': '#0D6EFD',
+        'on-info': '#FFFFFF',
+        'primary-10': '#002110',
+        'primary-20': '#00391F',
+        'primary-30': '#00522F',
+        'primary-40': '#006D41',
+        'primary-50': '#1A8855',
+        'primary-90': '#93F7BA',
+        'primary-95': '#C1FFD4',
+        'primary-99': '#F5FFF4',
+        'secondary-20': '#10381A',
+        'secondary-90': '#C1EEC2',
+        'secondary-95': '#CFFCD0',
+        'tertiary-10': '#291800',
+        'tertiary-90': '#FFDDB2',
+        'tertiary-95': '#FFEEDC',
+        'neutral-30': '#3A4B40',
+        'neutral-40': '#516257',
+        'neutral-80': '#B8CBBD',
+        'neutral-90': '#D4E7D8',
+        'neutral-95': '#E2F6E6',
+        'light-primary': '#198754',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C1FFD4',
+        'light-on-primary-container': '#002110',
+        'light-secondary': '#A3CFA5',
+        'light-on-secondary': '#10381A',
+        'light-secondary-container': '#E2F6E6',
+        'light-on-secondary-container': '#10381A',
+        'light-accent': '#F4B860',
+        'light-on-accent': '#291800',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#25352B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25352B',
+        'light-surface-variant': '#E8F4E8',
+        'light-on-surface-variant': '#516257',
+        'light-outline': '#B8CBBD',
+        'light-outline-variant': '#D4E7D8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#77DA9F',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#00522F',
+        'dark-on-primary-container': '#C1FFD4',
+        'dark-secondary': '#8BB68D',
+        'dark-on-secondary': '#002109',
+        'dark-secondary-container': '#284F2F',
+        'dark-on-secondary-container': '#CFFCD0',
+        'dark-accent': '#F4B860',
+        'dark-on-accent': '#291800',
+        'dark-background': '#0F1F16',
+        'dark-on-background': '#E2F6E6',
+        'dark-surface': '#141E17',
+        'dark-on-surface': '#E2F6E6',
+        'dark-surface-variant': '#24342A',
+        'dark-on-surface-variant': '#B8CBBD',
+        'dark-outline': '#516257',
+        'dark-outline-variant': '#3A4B40',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-deep-text/40 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="dashboard-sidebar" data-component-id="navigation-sidebar" data-component-type="navigation" data-component-variant="sidebar" aria-label="Navigasi dasbor masyarakat" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface border-r border-light-outline-variant flex flex-col justify-between p-md -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between px-sm py-xs">
+          <a href="../landing-page/GreenLoopLanding.html" class="flex items-center gap-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+          </a>
+          <button id="sidebar-close" type="button" aria-label="Tutup menu samping" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Menu utama pengguna">
+          <ul class="flex flex-col gap-xs">
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../education/GreenLoopEducation.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edukasi Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../bank-sampah/GreenLoopBankSampah.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bank Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../report-history/GreenLoopReportHistory.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Laporan Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../waste-deposit/GreenLoopWasteDeposit.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">recycling</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Setor Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="#riwayat-setoran" aria-current="page" class="flex items-center gap-md px-md py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Riwayat Aktivitas</span>
+              </a>
+            </li>
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">stars</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Poin Saya</span>
+              </a>
+            </li>
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">person</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Profil Saya</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="pt-md border-t border-light-outline-variant">
+        <a href="../login/GreenLoopLogin.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-light-error hover:bg-light-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-md sm:px-lg lg:px-xl py-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <button id="sidebar-open" type="button" aria-label="Buka menu samping" aria-controls="dashboard-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-deep-text hover:bg-light-surface-variant">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-deep-text">Riwayat Setoran Sampah</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Selamat datang kembali, Andi!</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-accent"></span>
+            </button>
+
+            <div class="flex items-center gap-sm pl-sm border-l border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcF4WHRV8gt5ZpMXYNu41jzyuLnVFGZAqGg112ngc-JeTMPX9Gd7Orajb6eNBDQ9BGhP_b4EtTSlMWFvBZb4_8L3bYFi3f0lyh8fbxqtuEHhIqhn9TXL-fGuWEpKUvYhZXUYdIhRpfLIz2sQRNxgwO5q8h66HMIo7ajvBSTplVubEJUbVf053NADXYIIfs0j8UIZZtzPpljUoZqJ2by2iekwB459z8m6Km7w4x44zDM-Mrn9o" alt="Foto profil Andi" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant">
+              <div class="hidden sm:block">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text">Andi</p>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-30">Masyarakat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="riwayat-setoran" class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-xl">
+
+        <!-- PAGE HEADER & PRIMARY ACTION -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text text-balance">
+              Riwayat Setoran Sampah
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Pantau semua aktivitas setoran sampah Anda.
+            </p>
+          </div>
+
+          <a href="../waste-deposit/GreenLoopWasteDeposit.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-xs px-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 transition-colors duration-state-change min-w-max">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Buat Setoran Baru</span>
+          </a>
+        </div>
+
+        <!-- SUMMARY CARDS (4 STATISTIC CARDS) -->
+        <section aria-label="Ringkasan statistik setoran sampah">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total Transaksi</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-primary-30">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-text tabular-nums">12</p>
+            </article>
+
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total Berat Sampah</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-primary-30">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">scale</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-text tabular-nums">35 kg</p>
+            </article>
+
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Setoran Terverifikasi</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-text tabular-nums">10</p>
+            </article>
+
+            <article data-component-id="card-metric" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col justify-between gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total Poin Diperoleh</span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-tertiary-95 text-tertiary-10">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stars</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-30 tabular-nums">1.250</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section aria-label="Pencarian dan filter riwayat setoran">
+          <form id="deposit-filter-form" role="search" class="bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] grid grid-cols-1 md:grid-cols-12 gap-sm items-center">
+            <div class="md:col-span-4 relative flex items-center">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="deposit-search-input" type="search" aria-label="Cari nama bank sampah" placeholder="Cari nama bank sampah..." class="w-full rounded-md border border-light-outline bg-light-background pl-10 pr-md py-2.5 text-body-md text-deep-text placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="deposit-date-start" class="sr-only">Tanggal mulai</label>
+              <input id="deposit-date-start" type="date" aria-label="Tanggal mulai" class="w-full rounded-md border border-light-outline bg-light-background px-sm py-2.5 text-body-md text-deep-text tabular-nums focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="deposit-date-end" class="sr-only">Tanggal akhir</label>
+              <input id="deposit-date-end" type="date" aria-label="Tanggal akhir" class="w-full rounded-md border border-light-outline bg-light-background px-sm py-2.5 text-body-md text-deep-text tabular-nums focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="deposit-status-filter" class="sr-only">Filter status setoran</label>
+              <select id="deposit-status-filter" aria-label="Filter status setoran" class="w-full rounded-md border border-light-outline bg-light-background px-sm py-2.5 text-body-md text-deep-text focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+                <option value="semua">Semua Status</option>
+                <option value="menunggu-konfirmasi">Menunggu Konfirmasi</option>
+                <option value="terverifikasi">Terverifikasi</option>
+                <option value="ditolak">Ditolak</option>
+                <option value="dibatalkan">Dibatalkan</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-xs px-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- DEPOSIT TABLE -->
+        <section aria-label="Tabel riwayat setoran sampah">
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-light-surface rounded-xl border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] overflow-hidden">
+            <div id="deposit-table-wrapper" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-variant border-b border-light-outline-variant">
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">ID Transaksi</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Tanggal</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Bank Sampah</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Jenis Sampah</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Total Berat</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Poin</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Status</span>
+                    </th>
+                    <th scope="col" class="px-md py-3.5 text-right">
+                      <span data-design-text-token="label-md" class="inline-block min-w-max font-label text-label-md text-deep-text">Aksi</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="deposit-table-body" class="divide-y divide-light-outline-variant">
+                  <tr data-status="terverifikasi" data-bank="bank sampah melati" data-date="2026-11-27" class="deposit-row hover:bg-light-background transition-colors duration-state-change">
+                    <td class="px-md py-md">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-text tabular-nums min-w-max">GL-TRX-001</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums min-w-max">27 November 2026</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Bank Sampah Melati</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Plastik</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text tabular-nums min-w-max">3 kg</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary-30 tabular-nums">150</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md min-w-max">
+                        Terverifikasi
+                      </span>
+                    </td>
+                    <td class="px-md py-md text-right">
+                      <button type="button" data-trx="GL-TRX-001" data-date="27 November 2026" data-bank="Bank Sampah Melati" data-type="Plastik" data-weight="3 kg" data-points="150 poin" data-status="Terverifikasi" class="view-detail-btn inline-flex items-center justify-center px-md py-1.5 rounded-md border border-light-outline bg-light-surface text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change min-w-max">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Lihat Detail</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-status="menunggu-konfirmasi" data-bank="bank sampah sejahtera" data-date="2026-11-25" class="deposit-row hover:bg-light-background transition-colors duration-state-change">
+                    <td class="px-md py-md">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-text tabular-nums min-w-max">GL-TRX-002</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums min-w-max">25 November 2026</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Bank Sampah Sejahtera</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Kertas</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text tabular-nums min-w-max">2 kg</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant tabular-nums">80</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-tertiary-95 text-tertiary-10 font-label text-label-md min-w-max">
+                        Menunggu Konfirmasi
+                      </span>
+                    </td>
+                    <td class="px-md py-md text-right">
+                      <button type="button" data-trx="GL-TRX-002" data-date="25 November 2026" data-bank="Bank Sampah Sejahtera" data-type="Kertas" data-weight="2 kg" data-points="Estimasi 80 poin" data-status="Menunggu Konfirmasi" class="view-detail-btn inline-flex items-center justify-center px-md py-1.5 rounded-md border border-light-outline bg-light-surface text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change min-w-max">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Lihat Detail</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-status="ditolak" data-bank="bank sampah bersih" data-date="2026-11-22" class="deposit-row hover:bg-light-background transition-colors duration-state-change">
+                    <td class="px-md py-md">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-text tabular-nums min-w-max">GL-TRX-003</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums min-w-max">22 November 2026</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Bank Sampah Bersih</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Logam</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text tabular-nums min-w-max">5 kg</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant tabular-nums">250</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md min-w-max">
+                        Ditolak
+                      </span>
+                    </td>
+                    <td class="px-md py-md text-right">
+                      <button type="button" data-trx="GL-TRX-003" data-date="22 November 2026" data-bank="Bank Sampah Bersih" data-type="Logam" data-weight="5 kg" data-points="0 poin" data-status="Ditolak" class="view-detail-btn inline-flex items-center justify-center px-md py-1.5 rounded-md border border-light-outline bg-light-surface text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change min-w-max">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Lihat Detail</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-status="dibatalkan" data-bank="bank sampah hijau lestari" data-date="2026-11-18" class="deposit-row hover:bg-light-background transition-colors duration-state-change">
+                    <td class="px-md py-md">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-text tabular-nums min-w-max">GL-TRX-004</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums min-w-max">18 November 2026</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Bank Sampah Hijau Lestari</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Kaca</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text tabular-nums min-w-max">4 kg</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant tabular-nums">140</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md min-w-max">
+                        Dibatalkan
+                      </span>
+                    </td>
+                    <td class="px-md py-md text-right">
+                      <button type="button" data-trx="GL-TRX-004" data-date="18 November 2026" data-bank="Bank Sampah Hijau Lestari" data-type="Kaca" data-weight="4 kg" data-points="0 poin" data-status="Dibatalkan" class="view-detail-btn inline-flex items-center justify-center px-md py-1.5 rounded-md border border-light-outline bg-light-surface text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change min-w-max">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Lihat Detail</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- EMPTY STATE (shown when filter yields 0 results) -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center text-center p-2xl gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU5tBSpJ15zlym2ZrosMm57CjDkmguKz-o1xOOKgEQDS06beVDzzyXwLvoq0E0FrMZCI2-UEolpulO7lM2p58s5CQS-zYHh07N8uzWb4485VVAP5EH0rJmgfqrN_77W-rJlOseUaYDU-aOv4TBF0tj4FCr_ekU95g5beZXniHilnDjCu7b30jK4RgNd1mYEqxBgIWBXCFOzH_OrAfWY8SIP4sR5r_BEplMb5zFpZUk6hRvsUtJRfrTtLFsgyGEbQ" alt="Ilustrasi belum ada riwayat setoran sampah" class="w-48 h-36 object-cover rounded-lg">
+              <div class="flex flex-col gap-xs max-w-md">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-text">
+                  Belum Ada Riwayat Setoran
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Mulai setorkan sampah Anda melalui mitra bank sampah GreenLoop.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-sm pt-xs">
+                <a href="../waste-deposit/GreenLoopWasteDeposit.html" class="inline-flex items-center justify-center gap-xs px-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Buat Setoran Baru</span>
+                </a>
+                <button id="reset-filter-btn" type="button" class="inline-flex items-center justify-center px-lg py-2.5 rounded-md border border-light-outline bg-light-surface text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Tampilkan Semua</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-md bg-deep-text/40" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md bg-light-surface rounded-xl border border-light-outline-variant shadow-[0_20px_40px_-8px_rgba(37,53,43,0.16)] p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md pb-sm border-b border-light-outline-variant">
+        <h2 id="modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-text">Detail Setoran Sampah</h2>
+        <button id="close-modal-btn" type="button" aria-label="Tutup detail" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">ID Transaksi</span>
+          <span id="modal-trx" data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-text">GL-TRX-001</span>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tanggal</span>
+          <span id="modal-date" data-design-text-token="body-md" class="font-body text-body-md text-deep-text">27 November 2026</span>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bank Sampah</span>
+          <span id="modal-bank" data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Bank Sampah Melati</span>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jenis Sampah</span>
+          <span id="modal-type" data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Plastik</span>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total Berat</span>
+          <span id="modal-weight" data-design-text-token="body-md" class="font-body text-body-md text-deep-text">3 kg</span>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Poin</span>
+          <span id="modal-points" data-design-text-token="title-sm" class="font-title text-title-sm text-primary-30">150 poin</span>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Status</span>
+          <span id="modal-status" data-design-text-token="label-md" class="font-label text-label-md text-deep-text">Terverifikasi</span>
+        </div>
+      </div>
+      <div class="pt-sm border-t border-light-outline-variant flex justify-end">
+        <button id="modal-ok-btn" type="button" class="px-lg py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-primary-40 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Tutup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('dashboard-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open');
+      const closeBtn = document.getElementById('sidebar-close');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const filterForm = document.getElementById('deposit-filter-form');
+      const searchInput = document.getElementById('deposit-search-input');
+      const statusFilter = document.getElementById('deposit-status-filter');
+      const dateStart = document.getElementById('deposit-date-start');
+      const dateEnd = document.getElementById('deposit-date-end');
+      const rows = document.querySelectorAll('.deposit-row');
+      const tableWrapper = document.getElementById('deposit-table-wrapper');
+      const emptyState = document.getElementById('empty-state');
+      const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const status = statusFilter.value;
+        const start = dateStart.value;
+        const end = dateEnd.value;
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const bank = row.getAttribute('data-bank') || '';
+          const rowStatus = row.getAttribute('data-status') || '';
+          const rowDate = row.getAttribute('data-date') || '';
+
+          const matchesSearch = !query || bank.includes(query);
+          const matchesStatus = status === 'semua' || rowStatus === status;
+          const matchesStart = !start || rowDate >= start;
+          const matchesEnd = !end || rowDate <= end;
+
+          if (matchesSearch && matchesStatus && matchesStart && matchesEnd) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          tableWrapper.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          tableWrapper.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      if (filterForm) {
+        filterForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          applyFilters();
+        });
+      }
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+
+      if (resetFilterBtn) {
+        resetFilterBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          statusFilter.value = 'semua';
+          dateStart.value = '';
+          dateEnd.value = '';
+          applyFilters();
+        });
+      }
+
+      const detailModal = document.getElementById('detail-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalOkBtn = document.getElementById('modal-ok-btn');
+
+      function closeModal() {
+        detailModal.classList.add('hidden');
+        detailModal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.view-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.getElementById('modal-trx').textContent = btn.getAttribute('data-trx');
+          document.getElementById('modal-date').textContent = btn.getAttribute('data-date');
+          document.getElementById('modal-bank').textContent = btn.getAttribute('data-bank');
+          document.getElementById('modal-type').textContent = btn.getAttribute('data-type');
+          document.getElementById('modal-weight').textContent = btn.getAttribute('data-weight');
+          document.getElementById('modal-points').textContent = btn.getAttribute('data-points');
+          document.getElementById('modal-status').textContent = btn.getAttribute('data-status');
+          detailModal.classList.remove('hidden');
+          detailModal.classList.add('flex');
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (modalOkBtn) modalOkBtn.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,33 @@
+/* GreenLoop — Eco Design System Custom Stylesheet */
+:root {
+  --gl-primary: #198754;
+  --gl-primary-hover: #006D41;
+  --gl-secondary: #A3CFA5;
+  --gl-accent: #F4B860;
+  --gl-background: #F7FAF6;
+  --gl-surface: #FFFFFF;
+  --gl-text-deep: #25352B;
+  --gl-text-muted: #718078;
+  --gl-outline: #B8CBBD;
+  --gl-outline-variant: #D4E7D8;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gl-primary);
+  outline-offset: 2px;
+}
+
+a, button, input, select, textarea {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}

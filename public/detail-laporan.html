@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Laporan — GreenLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#198754',
+        'sage-secondary': '#A3CFA5',
+        'eco-background': '#F7FAF6',
+        'pure-surface': '#FFFFFF',
+        'warm-accent': '#F4B860',
+        'deep-text': '#25352B',
+        'muted-text': '#718078',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#F4B860',
+        'on-warning': '#291800',
+        'info': '#0D6EFD',
+        'on-info': '#FFFFFF',
+        'primary-10': '#002110',
+        'primary-20': '#00391F',
+        'primary-30': '#00522F',
+        'primary-40': '#006D41',
+        'primary-50': '#1A8855',
+        'primary-90': '#93F7BA',
+        'primary-95': '#C1FFD4',
+        'primary-99': '#F5FFF4',
+        'secondary-20': '#10381A',
+        'secondary-90': '#C1EEC2',
+        'secondary-95': '#CFFCD0',
+        'tertiary-10': '#291800',
+        'tertiary-90': '#FFDDB2',
+        'tertiary-95': '#FFEEDC',
+        'neutral-30': '#3A4B40',
+        'neutral-40': '#516257',
+        'neutral-80': '#B8CBBD',
+        'neutral-90': '#D4E7D8',
+        'neutral-95': '#E2F6E6',
+        'light-primary': '#198754',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C1FFD4',
+        'light-on-primary-container': '#002110',
+        'light-secondary': '#A3CFA5',
+        'light-on-secondary': '#10381A',
+        'light-secondary-container': '#E2F6E6',
+        'light-on-secondary-container': '#10381A',
+        'light-accent': '#F4B860',
+        'light-on-accent': '#291800',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#25352B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25352B',
+        'light-surface-variant': '#E8F4E8',
+        'light-on-surface-variant': '#516257',
+        'light-outline': '#B8CBBD',
+        'light-outline-variant': '#D4E7D8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#77DA9F',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#00522F',
+        'dark-on-primary-container': '#C1FFD4',
+        'dark-secondary': '#8BB68D',
+        'dark-on-secondary': '#002109',
+        'dark-secondary-container': '#284F2F',
+        'dark-on-secondary-container': '#CFFCD0',
+        'dark-accent': '#F4B860',
+        'dark-on-accent': '#291800',
+        'dark-background': '#0F1F16',
+        'dark-on-background': '#E2F6E6',
+        'dark-surface': '#141E17',
+        'dark-on-surface': '#E2F6E6',
+        'dark-surface-variant': '#24342A',
+        'dark-on-surface-variant': '#B8CBBD',
+        'dark-outline': '#516257',
+        'dark-outline-variant': '#3A4B40',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-deep-text/40 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="dashboard-sidebar" data-component-id="navigation-sidebar" data-component-type="navigation" data-component-variant="sidebar" aria-label="Navigasi dasbor masyarakat" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface border-r border-light-outline-variant flex flex-col justify-between p-md -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between px-sm py-xs">
+          <a href="../landing-page/GreenLoopLanding.html" class="flex items-center gap-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">recycling</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+          </a>
+          <button id="sidebar-close" type="button" aria-label="Tutup menu samping" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Menu utama pengguna">
+          <ul class="flex flex-col gap-xs">
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../education/GreenLoopEducation.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Edukasi Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../bank-sampah/GreenLoopBankSampah.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bank Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../report-history/GreenLoopReportHistory.html" aria-current="page" class="flex items-center gap-md px-md py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Laporan Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html#setoran-terbaru" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">recycling</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Setor Sampah</span>
+              </a>
+            </li>
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">history</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Riwayat Aktivitas</span>
+              </a>
+            </li>
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">stars</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Poin Saya</span>
+              </a>
+            </li>
+            <li>
+              <a href="../dashboard/GreenLoopDashboard.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">person</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Profil Saya</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="pt-md border-t border-light-outline-variant">
+        <a href="../login/GreenLoopLogin.html" class="flex items-center gap-md px-md py-2.5 rounded-md text-light-error hover:bg-light-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-md sm:px-lg lg:px-xl py-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <button id="sidebar-open" type="button" aria-label="Buka menu samping" aria-controls="dashboard-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-deep-text hover:bg-light-surface-variant">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-deep-text">Laporan Sampah</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Selamat datang kembali, Andi!</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-deep-text hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-accent"></span>
+            </button>
+
+            <div class="flex items-center gap-sm pl-sm border-l border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcF4WHRV8gt5ZpMXYNu41jzyuLnVFGZAqGg112ngc-JeTMPX9Gd7Orajb6eNBDQ9BGhP_b4EtTSlMWFvBZb4_8L3bYFi3f0lyh8fbxqtuEHhIqhn9TXL-fGuWEpKUvYhZXUYdIhRpfLIz2sQRNxgwO5q8h66HMIo7ajvBSTplVubEJUbVf053NADXYIIfs0j8UIZZtzPpljUoZqJ2by2iekwB459z8m6Km7w4x44zDM-Mrn9o" alt="Foto profil Andi" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant">
+              <div class="hidden sm:block">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text">Andi</p>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-30">Masyarakat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-md sm:p-lg lg:p-xl flex flex-col gap-xl">
+
+        <!-- PAGE HEADER & BREADCRUMB -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-xs text-light-on-surface-variant">
+              <a href="../dashboard/GreenLoopDashboard.html" class="hover:text-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Dashboard</span>
+              </a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm" aria-hidden="true">/</span>
+              <a href="../report-history/GreenLoopReportHistory.html" class="hover:text-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Laporan Sampah</span>
+              </a>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm" aria-hidden="true">/</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-text" aria-current="page">Detail Laporan</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-text">
+              Detail Laporan
+            </h1>
+          </div>
+
+          <a href="../report-history/GreenLoopReportHistory.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center gap-xs px-md py-2.5 rounded-md bg-light-surface text-deep-text border border-light-outline hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Kembali</span>
+          </a>
+        </div>
+
+        <!-- MAIN CONTENT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- LEFT COLUMN: REPORT INFO & LOCATION -->
+          <div class="lg:col-span-7 flex flex-col gap-lg">
+
+            <!-- REPORT INFORMATION CARD -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-xl p-lg sm:p-xl border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-lg">
+              <header class="flex flex-wrap items-start justify-between gap-sm pb-md border-b border-light-outline-variant">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-30 bg-light-secondary-container px-sm py-xs rounded-sm self-start">GL-RPT-0001</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-text text-balance mt-xs">
+                    Sampah Menumpuk di Pinggir Jalan
+                  </h2>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs min-w-max px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Dalam Penanganan</span>
+                </span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kategori</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Sampah Menumpuk</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tanggal</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">28 November 2026</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Lokasi</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Bandar Lampung</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Deskripsi</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-deep-text text-pretty">
+                  Ditemukan tumpukan sampah di pinggir jalan yang mengganggu kebersihan lingkungan.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Foto Laporan</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHYfYF2eTcCGuQcmysKtKT3V36EDR7x8yc2Hl75qEznvt9-n2JrnhcbZcpTnoj4WIQpJUPh20IStPRW6D7xFyw4eWI8hhMSLYi0DDNnnPMRfgmTrRRPQ4LdRO2rhUdPpTpaVg4OY1nfG9I0WfYY6HMarP2hqDvlgcCXQwvD6rapUMKPhDFxbbTwd46e1TW75UbQTOKkQi-q5pZFg_Zn9GX2X78FpkvlQXShDKBS5dUmOs44_uj84MBPfXOZzQ" alt="Foto bukti laporan sampah menumpuk di pinggir jalan" class="w-full h-64 object-cover rounded-lg border border-light-outline-variant">
+              </div>
+            </article>
+
+            <!-- LOCATION CARD -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-xl p-lg sm:p-xl border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">Lokasi Kejadian</h2>
+
+              <div class="relative w-full h-56 rounded-lg border border-light-outline-variant bg-light-surface-variant overflow-hidden">
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 640 240" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width="640" height="240" class="fill-light-surface-variant"></rect>
+                  <path d="M0 60 H640 M0 140 H640 M0 205 H640" class="stroke-light-outline-variant" stroke-width="6"></path>
+                  <path d="M120 0 V240 M320 0 V240 M500 0 V240" class="stroke-light-outline-variant" stroke-width="6"></path>
+                  <rect x="145" y="75" width="150" height="50" rx="8" class="fill-secondary-95"></rect>
+                  <rect x="345" y="150" width="135" height="45" rx="8" class="fill-secondary-95"></rect>
+                </svg>
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-md border-2 border-pure-surface">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="mt-xs px-sm py-0.5 rounded-md bg-light-surface text-deep-text border border-light-outline-variant shadow-sm font-label text-label-md">Titik Kejadian</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-sm text-deep-text">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">pin_drop</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-deep-text">
+                  Jl. ZA Pagar Alam No. 18, Labuhan Ratu, Kota Bandar Lampung
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- RIGHT COLUMN: TIMELINE, OFFICER & NOTICE -->
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+
+            <!-- STATUS TIMELINE -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-xl p-lg sm:p-xl border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-lg">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">Riwayat Status Laporan</h2>
+
+              <ol class="flex flex-col gap-lg">
+                <!-- Step 1 -->
+                <li class="flex items-start gap-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-light-primary mt-xs" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text">Laporan Dikirim</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-primary-30">Selesai</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">28 November 2026 • 08.15 WIB</span>
+                  </div>
+                </li>
+
+                <!-- Step 2 -->
+                <li class="flex items-start gap-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-light-primary mt-xs" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text">Menunggu Verifikasi</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-primary-30">Selesai</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">28 November 2026 • 08.20 WIB</span>
+                  </div>
+                </li>
+
+                <!-- Step 3 -->
+                <li class="flex items-start gap-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-light-primary mt-xs" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text">Diterima</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-primary-30">Selesai</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">28 November 2026 • 09.10 WIB</span>
+                  </div>
+                </li>
+
+                <!-- Step 4 (Current Status Highlighted) -->
+                <li class="flex items-start gap-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary ring-4 ring-light-primary-container">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">engineering</span>
+                    </span>
+                  </div>
+                  <div class="flex-1 p-md rounded-lg bg-light-secondary-container border border-light-secondary flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-deep-text">Dalam Penanganan</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-0.5 rounded-full bg-light-primary text-light-on-primary">Aktif</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container">28 November 2026 • 10.30 WIB</span>
+                  </div>
+                </li>
+              </ol>
+            </article>
+
+            <!-- OFFICER INFORMATION -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-xl p-lg border border-light-outline-variant shadow-[0_2px_10px_-2px_rgba(37,53,43,0.06)] flex flex-col gap-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">Petugas Penanganan</h2>
+              <div class="flex items-center gap-md">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">badge</span>
+                </span>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-deep-text">Petugas GreenLoop</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-30">Sedang Menangani Laporan</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- ADDITIONAL INFORMATION NOTICE -->
+            <div class="rounded-xl bg-light-secondary-container border border-light-outline-variant p-md flex items-center gap-md">
+              <span class="material-symbols-outlined text-headline-md text-primary-30 shrink-0" aria-hidden="true">info</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary-container text-pretty">
+                Perkembangan laporan akan diperbarui setelah petugas melakukan tindakan.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('dashboard-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open');
+      var closeBtn = document.getElementById('sidebar-close');
+
+      function openSidebar() {
+        if (sidebar) sidebar.classList.remove('-translate-x-full');
+        if (backdrop) backdrop.classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        if (sidebar) sidebar.classList.add('-translate-x-full');
+        if (backdrop) backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+    })();
+  </script>
+
+
+  <script src="/js/app.js" defer></script>
+</body></html>

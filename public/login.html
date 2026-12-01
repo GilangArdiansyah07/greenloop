@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — GreenLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#198754',
+        'sage-secondary': '#A3CFA5',
+        'eco-background': '#F7FAF6',
+        'pure-surface': '#FFFFFF',
+        'warm-accent': '#F4B860',
+        'deep-text': '#25352B',
+        'muted-text': '#718078',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#F4B860',
+        'on-warning': '#291800',
+        'info': '#0D6EFD',
+        'on-info': '#FFFFFF',
+        'primary-10': '#002110',
+        'primary-20': '#00391F',
+        'primary-30': '#00522F',
+        'primary-40': '#006D41',
+        'primary-50': '#1A8855',
+        'primary-90': '#93F7BA',
+        'primary-95': '#C1FFD4',
+        'primary-99': '#F5FFF4',
+        'secondary-20': '#10381A',
+        'secondary-90': '#C1EEC2',
+        'secondary-95': '#CFFCD0',
+        'tertiary-10': '#291800',
+        'tertiary-90': '#FFDDB2',
+        'tertiary-95': '#FFEEDC',
+        'neutral-30': '#3A4B40',
+        'neutral-40': '#516257',
+        'neutral-80': '#B8CBBD',
+        'neutral-90': '#D4E7D8',
+        'neutral-95': '#E2F6E6',
+        'light-primary': '#198754',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C1FFD4',
+        'light-on-primary-container': '#002110',
+        'light-secondary': '#A3CFA5',
+        'light-on-secondary': '#10381A',
+        'light-secondary-container': '#E2F6E6',
+        'light-on-secondary-container': '#10381A',
+        'light-accent': '#F4B860',
+        'light-on-accent': '#291800',
+        'light-background': '#F7FAF6',
+        'light-on-background': '#25352B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25352B',
+        'light-surface-variant': '#E8F4E8',
+        'light-on-surface-variant': '#516257',
+        'light-outline': '#B8CBBD',
+        'light-outline-variant': '#D4E7D8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#77DA9F',
+        'dark-on-primary': '#00391F',
+        'dark-primary-container': '#00522F',
+        'dark-on-primary-container': '#C1FFD4',
+        'dark-secondary': '#8BB68D',
+        'dark-on-secondary': '#002109',
+        'dark-secondary-container': '#284F2F',
+        'dark-on-secondary-container': '#CFFCD0',
+        'dark-accent': '#F4B860',
+        'dark-on-accent': '#291800',
+        'dark-background': '#0F1F16',
+        'dark-on-background': '#E2F6E6',
+        'dark-surface': '#141E17',
+        'dark-on-surface': '#E2F6E6',
+        'dark-surface-variant': '#24342A',
+        'dark-on-surface-variant': '#B8CBBD',
+        'dark-outline': '#516257',
+        'dark-outline-variant': '#3A4B40',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <main class="min-h-[1024px] flex items-center py-xl px-md sm:px-lg lg:px-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-xl lg:gap-2xl">
+
+      <!-- LEFT SECTION: Brand, Welcome, Illustration & Tagline -->
+      <section class="lg:col-span-6 flex flex-col items-start gap-lg">
+        <a href="../landing-page/GreenLoopLanding.html" class="flex items-center gap-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">recycling</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-text">GreenLoop</span>
+        </a>
+
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-text text-balance">
+            Selamat Datang Kembali!
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Masuk ke akun GreenLoop dan mulai berkontribusi untuk lingkungan yang lebih bersih.
+          </p>
+        </div>
+
+        <div class="w-full bg-light-surface rounded-xl p-md border border-light-outline-variant shadow-[0_8px_24px_-4px_rgba(37,53,43,0.08)]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRNFsBMoYJ6L7uViOYrkx4_WipoAubbWeQyH-U4VwHEP-SpjM2Vf9fl-PKzRRMbq25aYNdB39HlOfdkwTUb0XjTK9HT2oFayGXfLDQHeIYoXWaNanpWz1xlYQa6KmscZAupIrfTC060LkGnVJ9EPXwhWZ-UOGRL6b0bMrFtGlGLaWC9_WqPVZxNh-beuZNWazW1jbq-XVIxgoP_qHj6hHvVVtbANkRWt4IEjUpU2FOpcu2HzKGeZ8C-ef2" alt="Ilustrasi aktivitas pemilahan sampah dan daur ulang ramah lingkungan di rumah" class="w-full h-auto object-cover rounded-lg">
+        </div>
+
+        <div class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">eco</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Satu Langkah Kecil, Dampak Besar untuk Bumi.</span>
+        </div>
+      </section>
+
+      <!-- RIGHT SECTION: Login Form Card -->
+      <section class="lg:col-span-6 w-full max-w-lg mx-auto lg:max-w-none">
+        <div class="bg-light-surface rounded-xl p-lg sm:p-xl border border-light-outline-variant shadow-[0_8px_24px_-4px_rgba(37,53,43,0.08)]">
+          <header class="mb-lg">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-text mb-xs">
+              Masuk ke GreenLoop
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Silakan masuk menggunakan akun Anda.
+            </p>
+          </header>
+
+          <form id="login-form" novalidate class="flex flex-col gap-md">
+            <!-- Email Input (with subtle validation error state) -->
+            <div class="flex flex-col gap-xs">
+              <label for="login-email" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-text">Email</span>
+                <span class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+                  <input id="login-email" type="email" inputmode="email" autocomplete="email" value="siti.rahmawati@" placeholder="Masukkan email Anda" aria-invalid="true" aria-describedby="login-email-error" class="w-full rounded-md border border-light-error bg-light-surface pl-10 pr-md py-2.5 text-body-md text-deep-text placeholder:text-light-on-surface-variant focus:border-light-error focus:ring-2 focus:ring-light-error-container focus:outline-none transition-colors duration-state-change">
+                </span>
+              </label>
+              <span id="login-email-error" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">error</span>
+                <span>Format email belum valid. Contoh: nama@greenloop.id</span>
+              </span>
+            </div>
+
+            <!-- Password Input with Show/Hide Toggle -->
+            <div class="flex flex-col gap-xs">
+              <label for="login-password" data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-text">Kata Sandi</span>
+                <span class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+                  <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" aria-describedby="login-password-error" class="w-full rounded-md border border-light-outline bg-light-surface pl-10 pr-11 py-2.5 text-body-md text-deep-text placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+                  <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-variant hover:text-deep-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </span>
+              </label>
+              <span id="login-password-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error items-center gap-xs">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">error</span>
+                <span>Kata sandi wajib diisi minimal 6 karakter.</span>
+              </span>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <label for="remember-me" class="inline-flex items-center gap-sm cursor-pointer">
+                <input id="remember-me" type="checkbox" class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-deep-text">Ingat saya</span>
+              </label>
+
+              <a href="#lupa-kata-sandi" class="text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Lupa kata sandi?</span>
+              </a>
+            </div>
+
+            <!-- Primary Submit Button -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-xs inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-primary-40 active:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="relative flex items-center my-lg">
+            <div class="flex-1 border-t border-light-outline-variant"></div>
+            <span data-design-text-token="body-sm" class="px-md font-body text-body-sm text-light-on-surface-variant">atau</span>
+            <div class="flex-1 border-t border-light-outline-variant"></div>
+          </div>
+
+          <!-- Google Login Button -->
+          <button type="button" data-component-id="button-oauth-google" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-light-surface text-deep-text border border-light-outline hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk dengan Google</span>
+          </button>
+
+          <!-- Bottom Register Link -->
+          <p data-design-text-token="body-md" class="mt-lg text-center font-body text-body-md text-light-on-surface-variant">
+            Belum punya akun?
+            <a href="#daftar" class="text-light-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span data-design-text-token="body-md">Daftar sekarang</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var emailInput = document.getElementById('login-email');
+      var emailError = document.getElementById('login-email-error');
+      var passwordInput = document.getElementById('login-password');
+      var passwordError = document.getElementById('login-password-error');
+      var toggleBtn = document.getElementById('toggle-password');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      var form = document.getElementById('login-form');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+      }
+
+      function setErrorState(input, errorEl, hasError) {
+        if (!input || !errorEl) return;
+        if (hasError) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-light-outline', 'focus:border-light-primary', 'focus:ring-light-primary-container');
+          input.classList.add('border-light-error', 'focus:border-light-error', 'focus:ring-light-error-container');
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('flex');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-light-error', 'focus:border-light-error', 'focus:ring-light-error-container');
+          input.classList.add('border-light-outline', 'focus:border-light-primary', 'focus:ring-light-primary-container');
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        }
+      }
+
+      if (emailInput) {
+        emailInput.addEventListener('input', function () {
+          var val = emailInput.value.trim();
+          var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          if (valid) {
+            setErrorState(emailInput, emailError, false);
+          }
+        });
+      }
+
+      if (passwordInput) {
+        passwordInput.addEventListener('input', function () {
+          if (passwordInput.value.length >= 6) {
+            setErrorState(passwordInput, passwordError, false);
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var emailVal = emailInput ? emailInput.value.trim() : '';
+          var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          var passValid = passwordInput ? passwordInput.value.length >= 6 : false;
+          setErrorState(emailInput, emailError, !emailValid);
+          setErrorState(passwordInput, passwordError, !passValid);
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="/js/app.js" defer></script>
+</body></html>
